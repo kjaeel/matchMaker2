@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
 import { Provider as PaperProvider, MD3LightTheme } from 'react-native-paper';
 import { NavigationContainer } from '@react-navigation/native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
 import { AuthProvider } from './src/context/AuthContext';
-import { setupForegroundMessageHandler } from './src/services/notifications';
+import { setupForegroundMessageHandler, configurePushNotification } from './src/services/notifications';
 
 const theme = {
   ...MD3LightTheme,
@@ -18,6 +20,9 @@ const theme = {
 
 export default function App() {
   useEffect(() => {
+    // Configure push notifications
+    configurePushNotification();
+    
     // Set up foreground message handler
     const unsubscribe = setupForegroundMessageHandler();
 
@@ -31,13 +36,17 @@ export default function App() {
 
 
   return (
-    <AuthProvider>
-      <PaperProvider theme={theme}>
-        <NavigationContainer>
-          <AppNavigator />
-        </NavigationContainer>
-      </PaperProvider>
-    </AuthProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <AuthProvider>
+          <PaperProvider theme={theme}>
+            <NavigationContainer>
+              <AppNavigator />
+            </NavigationContainer>
+          </PaperProvider>
+        </AuthProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 

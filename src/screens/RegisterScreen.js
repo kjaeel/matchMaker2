@@ -20,14 +20,14 @@ const {height} = Dimensions.get('window');
 export default function RegisterScreen({navigation}) {
   const {register} = useContext(AuthContext);
   const [form, setForm] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    gender: '',
-    dob: '',
-    caste: '',
-    password: '',
-    confirmPassword: '',
+    fullName: 'kapil',
+    email: 'kapil@example.com',
+    phone: '7798825145',
+    gender: 'Male',
+    dob: '05/08/1994',
+    caste: 'bams',
+    password: 'password',
+    confirmPassword: 'password',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');

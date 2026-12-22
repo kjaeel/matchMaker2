@@ -1,5 +1,32 @@
 import { Alert } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
+import PushNotification from 'react-native-push-notification';
+
+// Configure push notification
+export const configurePushNotification = () => {
+  PushNotification.configure({
+    onNotification: function (notification) {
+      console.log('Push notification received:', notification);
+    },
+    permissions: {
+      alert: true,
+      badge: true,
+      sound: true,
+    },
+    popInitialNotification: true,
+    requestPermissions: true,
+  });
+
+  // Create notification channel for Android
+  PushNotification.createChannel({
+    channelId: 'default',
+    channelName: 'Default Channel',
+    channelDescription: 'A default channel for push notifications',
+    soundName: 'default',
+    importance: 4,
+    vibrate: true,
+  });
+};
 
 // Request permission for notifications
 export const requestNotificationPermission = async () => {
@@ -35,7 +62,14 @@ export const setupForegroundMessageHandler = () => {
     const title = notification?.title || 'New message';
     const body = notification?.body || JSON.stringify(remoteMessage.data || {});
 
-    Alert.alert(title, body, [{ text: 'OK' }], { cancelable: true });
+    // Show as local push notification
+    PushNotification.localNotification({
+      title: title,
+      message: body,
+      channelId: 'default',
+      soundName: 'default',
+      vibrate: true,
+    });
   });
 };
 

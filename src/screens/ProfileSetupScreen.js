@@ -6,6 +6,7 @@ import CustomButton from '../components/CustomButton';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { AuthContext } from '../context/AuthContext';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {notificationAPI} from './api';
 
 const { width } = Dimensions.get('window');
 

@@ -42,9 +42,21 @@ export function AuthProvider({ children }) {
     })();
   }, []);
 
-  // Listen for FCM token refresh
+  // Register FCM token on login and listen for token refresh
   useEffect(() => {
     if (!user?.id) return;
+
+    (async () => {
+      try {
+        const token = await getFCMToken();
+        if (token) {
+          console.log('🔔 Registering FCM token with backend for user:', user.id);
+          await notificationAPI.registerToken(user.id, token);
+        }
+      } catch (error) {
+        console.error('❌ Failed to register FCM token:', error);
+      }
+    })();
 
     const unsubscribe = messaging().onTokenRefresh(async (token) => {
       console.log('🔔 FCM Token refreshed:', token);
